@@ -1,0 +1,6 @@
+negotiated_group=x25519
+group=X25519 N=10000
+bytes_c2s=283 bytes_s2c=758 flights=3: C203 S758 C80
+client_cpu_us mean=465.19 median=422.16 p5=318.60 p95=688.58 p99=833.98
+server_cpu_us mean=237.53 median=214.10 p5=164.56 p95=361.35 p99=431.60
+wall_us mean=709.97 median=643.10 p5=489.06 p95=1031.96 p99=1314.12

@@ -1,0 +1,28 @@
+include README.md
+include LICENSE
+include CITATION.cff
+include AUTHORS.md
+include INVENTORY.md
+include CHANGELOG.md
+include OSF_REGISTRATION.md
+include requirements.txt
+
+recursive-include docs *.md *.pdf
+recursive-include measurements *.json *.csv *.txt
+recursive-include analysis *.py
+recursive-include harness *.c *.sh *.cnf Makefile
+
+exclude .gitignore
+exclude .pytest_cache/
+exclude __pycache__/
+exclude *.pyc
+exclude *.pyo
+exclude .venv/
+exclude venv/
+exclude env/
+exclude netlify/
+exclude .git/
+
+global-exclude *.bak
+global-exclude *.tmp
+global-exclude *.swp

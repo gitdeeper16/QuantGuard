@@ -1,0 +1,36 @@
+# QuantGuard — Python dependencies
+# Aligned with research paper v0.1.0
+# Used for: bootstrap statistics, Mosca margin, wire-size model, plotting
+
+# === Core scientific stack ===
+numpy>=1.26,<2.0
+pandas>=2.2,<3.0
+scipy>=1.12,<2.0
+
+# === Statistics (bootstrap CIs, Mann-Whitney) ===
+scipy-stats>=1.12,<2.0  # subset of scipy, but explicit
+statsmodels>=0.14,<1.0
+
+# === Plotting (Figures 1–6) ===
+matplotlib>=3.8,<4.0
+seaborn>=0.13,<1.0
+
+# === Tables (CSV processing for results/) ===
+tabulate>=0.9,<1.0
+
+# === Jupyter (for exploratory analysis) ===
+jupyter>=1.0,<2.0
+ipykernel>=6.29,<7.0
+
+# === Development / testing ===
+pytest>=8.0,<9.0
+black>=24.0,<25.0
+ruff>=0.4,<1.0
+
+# === Note on non-Python dependencies ===
+# The measurement harness (harness/tls13_handshake_bench.c) requires:
+#   - OpenSSL 3.0.13 (system)
+#   - oqs-provider (commit bad5f86)
+#   - liboqs 0.18.0-dev (commit 43f2367)
+#   - gcc 13.3, make, cmake, ninja-build
+# See docs/manuscript/appendices/Appendix_A for full setup.

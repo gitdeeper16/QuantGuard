@@ -1,0 +1,6 @@
+negotiated_group=x25519
+client_groups=X25519:X25519MLKEM768 server_groups=X25519MLKEM768:X25519 N=3000
+bytes_c2s=285 bytes_s2c=768 flights=3: C205 S768 C80
+client_cpu_us mean=386.86 median=380.31 p5=331.73 p95=470.85 p99=622.65
+server_cpu_us mean=196.61 median=192.10 p5=168.55 p95=250.21 p99=303.18
+wall_us mean=591.96 median=578.28 p5=504.29 p95=714.66 p99=967.42

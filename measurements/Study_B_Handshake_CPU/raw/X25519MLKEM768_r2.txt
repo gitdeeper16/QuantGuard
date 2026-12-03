@@ -1,0 +1,6 @@
+negotiated_group=X25519MLKEM768
+group=X25519MLKEM768 N=10000
+bytes_c2s=1459 bytes_s2c=1844 flights=3: C1379 S1844 C80
+client_cpu_us mean=447.09 median=424.91 p5=371.35 p95=680.93 p99=785.92
+server_cpu_us mean=260.03 median=245.60 p5=214.41 p95=373.60 p99=461.50
+wall_us mean=710.21 median=675.89 p5=592.67 p95=1067.90 p99=1235.85

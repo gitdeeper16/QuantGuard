@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+type: software
+title: "QuantGuard: A Measurement-Driven Research Framework for Post-Quantum Cryptographic Transition"
+abstract: >-
+  A research framework for assessing, monitoring, and protecting
+  systems against quantum-computing threats, anchored in reproducible
+  TLS 1.3 measurements, a corrected hybrid-security bound, an
+  analytical wire-size model, and two case studies.
+version: 0.1.0
+date-released: 2026-12-03
+license: CC-BY-4.0
+repository-code: "https://github.com/gitdeeper16/QuantGuard"
+doi: "10.5281/zenodo.24766430"
+identifiers:
+  - type: doi
+    value: "10.6084/m9.figshare.35203780"
+    description: "Figshare mirror"
+  - type: doi
+    value: "10.17605/OSF.IO/W4S7Y"
+    description: "OSF registration"
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    email: gitdeeper@gmail.com
+    affiliation: "Ronin Institute / Rite of Renaissance"
+keywords:
+  - post-quantum cryptography
+  - hybrid key exchange
+  - ML-KEM
+  - X25519
+  - TLS 1.3
+  - crypto-agility
+  - Mosca margin
+  - measurement study

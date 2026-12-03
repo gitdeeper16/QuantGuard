@@ -1,0 +1,6 @@
+negotiated_group=mlkem768
+group=mlkem768 N=10000
+bytes_c2s=1427 bytes_s2c=1814 flights=3: C1347 S1814 C80
+client_cpu_us mean=350.78 median=336.15 p5=285.77 p95=473.02 p99=614.17
+server_cpu_us mean=142.98 median=134.17 p5=114.74 p95=193.57 p99=249.88
+wall_us mean=496.40 median=478.99 p5=403.82 p95=658.90 p99=864.82
