@@ -15,7 +15,13 @@
 | Zenodo DOI | `10.5281/zenodo.24766430` |
 | Figshare DOI | `10.6084/m9.figshare.35203780` |
 | OSF DOI | `10.17605/OSF.IO/W4S7Y` |
+| PyPI | https://pypi.org/project/pqguard/ |
 | GitHub | https://github.com/gitdeeper16/QuantGuard |
+| GitLab | https://gitlab.com/gitdeeper16/QuantGuard |
+| Gitea | https://gitea.com/gitdeeper16/QuantGuard |
+| Codeberg | https://codeberg.org/gitdeeper16/QuantGuard |
+| Bitbucket | https://bitbucket.org/gitdeeper16/quantguard |
+| Website | https://quantguard.netlify.app |
 | ORCID | 0009-0003-8903-0029 |
 
 ---
@@ -31,7 +37,10 @@
 | `LICENSE` | CC-BY-4.0 |
 | `AUTHORS.md` | Author information |
 | `INVENTORY.md` | This file |
-| `requirements.txt` | Python dependencies |
+| `OSF_REGISTRATION.md` | OSF pre-registration record (34 KB) |
+| `MANIFEST.in` | Source distribution manifest |
+| `pyproject.toml` | Build configuration (setuptools>=77, PEP 621/639) |
+| `requirements.txt` | Python dependencies (36 lines, 8 groups) |
 | `.gitignore` | Git ignore patterns |
 
 ---
@@ -41,19 +50,23 @@
 | Directory | Contents | Status |
 |---|---|:---:|
 | `docs/manuscript/` | Paper PDF + appendices (A–F) | ✅ |
+| `docs/manuscript/appendices/` | A–F + README_scripts.txt | ✅ |
+| `docs/manuscript/figures/` | 15 paper figures (f_*.png) | ✅ |
 | `docs/protocol/` | Protocol v0.1 template | ✅ |
-| `docs/decisions/` | Q1–Q5 decision log | ✅ |
-| `docs/manuscript/figures/` | Figure files (planned) | 🔲 |
+| `docs/decisions/` | Q1–Q5 decision log (5 files) | ✅ |
 | `measurements/` | Studies A–D structure + READMEs | ✅ |
 | `harness/` | Measurement tools (C harness, scripts, configs) | ✅ |
 | `analysis/` | Analysis scripts + plots | ✅ |
-| `tests/` | 53 validation tests | ✅ |
-| `design/` | Architecture, threat model (empty) | 🔲 |
-| `figures/` | Final figures (empty) | 🔲 |
-| `data/` | External data (empty) | 🔲 |
-| `results/` | Processed results (empty) | 🔲 |
-| `logs/` | Execution traces (empty) | 🔲 |
-| `netlify/` | ⚠️ DeepSpace website (to be audited) | ⚠️ |
+| `src/quantguard/` | Python package (import name) | ✅ |
+| `tests/` | 53 validation tests (study_a/b/c/d) | ✅ |
+| `figures/conceptual/` | 9 conceptual figures (Figure_01–09) | ✅ |
+| `design/` | Architecture, threat model | 🔲 |
+| `data/` | External data | 🔲 |
+| `results/` | Processed results | 🔲 |
+| `logs/` | Execution traces | 🔲 |
+| `netlify/` | QuantGuard website (index, documentation, dashboard, reports) | ✅ |
+| `netlify/public/assets/` | 9 conceptual figures (for web) | ✅ |
+| `dist/` | Built packages (wheel + sdist) | ✅ |
 
 ---
 
@@ -62,13 +75,14 @@
 ### Paper
 | File | Purpose |
 |---|---|
-| `docs/manuscript/QuantGuard_Research_Paper_v0.1.0.pdf` | Full working draft (2.0 MB) |
+| `docs/manuscript/QuantGuard_Research_Paper_v0.1.0.pdf` | Full working draft |
 | `docs/manuscript/appendices/Appendix_A_Reproducibility.md` | Measurement environment, statistics |
 | `docs/manuscript/appendices/Appendix_B_Reference_Verification.md` | 44 references, tier classification |
 | `docs/manuscript/appendices/Appendix_C_Discrepancy_Register.md` | 12 documented departures |
-| `docs/manuscript/appendices/Appendix_D_Figure_Provenance.md` | Figure origins |
+| `docs/manuscript/appendices/Appendix_D_Figure_Provenance.md` | Figure origins (15 figures) |
 | `docs/manuscript/appendices/Appendix_E_Glossary.md` | Terms and notation |
 | `docs/manuscript/appendices/Appendix_F_Open_Items.md` | 16 open items |
+| `docs/manuscript/appendices/README_scripts.txt` | Scripts reference |
 
 ### Decisions
 | File | Purpose |
@@ -92,6 +106,7 @@
 |---|---|
 | `harness/Makefile` | Build (gcc -O2) |
 | `harness/tls13_handshake_bench.c` | Main C harness |
+| `harness/tls13_handshake_bench_v2.c` | v2 harness |
 | `harness/scripts/run_study_a.sh` | liboqs speed_kem runs |
 | `harness/scripts/run_study_b.sh` | 30,000 handshakes × 3 groups |
 | `harness/scripts/run_study_c.sh` | 3 negotiation scenarios |
@@ -105,10 +120,10 @@
 
 | Directory | Study | Status |
 |---|---|:---:|
-| `measurements/Study_A_Primitives/` | ML-KEM primitive costs (§5.3) | 🔲 raw data pending |
-| `measurements/Study_B_Handshake_CPU/` | 30,000 handshakes (§5.4) | 🔲 raw data pending |
-| `measurements/Study_C_Negotiation/` | 3,000 × 3 scenarios (§5.4) | 🔲 raw data pending |
-| `measurements/Study_D_Analytical/` | Wire-size model (§5.5) | 🔲 output pending |
+| `measurements/Study_A_Primitives/` | ML-KEM primitive costs (§5.3) | ✅ raw data collected |
+| `measurements/Study_B_Handshake_CPU/` | 30,000 handshakes (§5.4) | ✅ raw data collected |
+| `measurements/Study_C_Negotiation/` | 3,000 × 3 scenarios (§5.4) | ✅ raw data collected |
+| `measurements/Study_D_Analytical/` | Wire-size model (§5.5) | ✅ output ready |
 
 ---
 
@@ -121,6 +136,20 @@
 | `analysis/wire_size_analysis.py` | Flight sizes | §5.5 |
 | `analysis/plots/plot_mlkem_primitives.py` | Figure 5 | §5.3 |
 | `analysis/plots/plot_handshake_cpu.py` | Figure 6 | §5.4 |
+
+---
+
+## Python package (`src/quantguard/`)
+
+| File | Purpose |
+|---|---|
+| `src/quantguard/__init__.py` | Package init |
+| `src/quantguard/analyze_study_b.py` | Study B analysis |
+| `src/quantguard/model_study_d.py` | Study D model |
+| `src/quantguard/mosca_margin.py` | Mosca margin calculator |
+| `src/quantguard/capacity_planning.py` | Capacity planning calculator |
+| `src/quantguard/wire_size_analysis.py` | Wire-size calculator |
+| `src/quantguard/py.typed` | PEP 561 marker |
 
 ---
 
@@ -143,11 +172,35 @@ Test fixtures:
 
 ---
 
+## Website (`netlify/public/`)
+
+| File | Purpose |
+|---|---|
+| `index.html` | Home (hero, status, question, axes, Q1–Q5, findings, quickstart, 9 figures, OSF, appendices, requirements, non-claims, citation) |
+| `documentation.html` | Installation, quickstart, CLI, API, Q1–Q5, OSF, appendices, structure, reproducibility, testing, requirements, map, citation |
+| `dashboard.html` | Metrics, studies, findings, figures, authorization, status, open items, decision |
+| `reports.html` | Programme, findings, threats, OSF, appendices, map, citation |
+| `project.json` | Machine-readable project data |
+| `robots.txt` | Search engine rules |
+| `sitemap.xml` | Sitemap (4 pages) |
+| `assets/Figure_01–09.png` | 9 conceptual figures |
+
+---
+
+## Built packages (`dist/`)
+
+| File | Size | Purpose |
+|---|---|---|
+| `pqguard-0.1.0-py3-none-any.whl` | 17 KB | Wheel |
+| `pqguard-0.1.0.tar.gz` | 2.2 MB | Source distribution |
+
+---
+
 ## Version history
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1.0 | 2026-12-03 | Research paper v0.1.0 complete; 5 axes covered; 53 tests passing; harness/measurements/analysis populated |
+| 0.1.0 | 2026-12-03 | Research paper v0.1.0 complete; 5 axes covered; 53 tests passing; harness/measurements/analysis populated; PyPI published (`pqguard` v0.1.0); website (4 pages) built with new color palette; all mirrors active |
 | 0.0.1 | 2026-11-30 | Initial placeholder (empty project) |
 
 ---
@@ -156,12 +209,13 @@ Test fixtures:
 
 | Issue | Priority | Target |
 |---|:-:|---|
-| `netlify/` contains DeepSpace content | 🟡 Medium | v0.1.1 |
-| Raw data not yet collected (scripts ready) | 🟡 Medium | v0.1.1 |
-| Figures 4–6 not yet generated | 🟢 Low | v0.1.1 |
-| Protocol v0.2 not started | 🟢 Low | v0.2.0 |
+| Raw data collected but not yet analyzed | 🟡 Medium | v0.1.1 |
+| Figures 4–6 in paper generated from data | ✅ Done | v0.1.0 |
+| Protocol v0.2 not started | 🟡 Medium | v0.2.0 |
 | Reviews A–D not started | 🔴 High | v0.2.0 |
+| Independent replication not started | 🔴 High | v0.2.0 |
+| Peer review not started | 🔴 High | v0.2.0 |
 
 ---
 
-© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
+© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance · CC-BY-4.0
