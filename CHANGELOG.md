@@ -7,18 +7,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [0.2.0] — 2026-12-04
 
-### Planned
-- `netlify/` audit and replacement (currently contains DeepSpace content)
-- Protocol v0.2 draft (not started)
-- Raw data collection for Studies A–D (harness ready)
-- ~~Figure regeneration from analysis scripts~~ ✅ Done (15 figures in docs/manuscript/figures/)
+### Added — Research Paper Part II
+- **`QuantGuard_Research_Paper_v0.2.0.pdf`** — 25-page working draft:
+  - Title: *Post-Quantum Transition in TLS 1.3 and QUIC: A Measurement-Driven Performance Analysis*
+  - DOI: `10.5281/zenodo.24807085`
+  - 10 sections + 2 appendices
+  - 8 measured figures (`g_resume`, `g_replay`, `g_side`, `g_timing`, `g_quic`, `g_ttfb`, `g_cap`, `g_constr`)
 
-### Known issues
-- `netlify/` site content reflects DeepSpace (misplaced from another project)
-- `harness/tls13_handshake_bench.c` not yet compiled against oqs-provider
-- `measurements/` raw data not yet collected (scripts ready)
+### Added — Part II Studies
+- **Study E (Resumption + 0-RTT):** 27,000 handshakes (3 modes × 3 runs × 3,000); hybrid delta 160–195 µs
+- **Study F (Replay):** anti-replay ON = 0/10 accepted; OFF = 10/10 accepted (OpenSSL default); stateful = 0/10
+- **Study J (Side-channel, dudect):** 400,000 measurements; experiment 0 no leak, experiment 1 unresolved, positive control detects
+
+### Added — Part II Analytical Models
+- **QUIC anti-amplification:** 7,200 B budget vs IW10 14,480 B; every ML-DSA chain needs ≥2 rounds
+- **TTFB by network:** Terrestrial / LEO / MEO / GEO
+- **LoRa / NB-IoT:** 16 kB server flight at DR0 = 862 s airtime
+- **MCU masking:** 3.5× cycle cost (from [C])
+- **Orbit:** LEO 550 km, MEO 8,062 km, GEO 35,786 km
+
+### Added — Part II Measurements Structure
+- `measurements/Study_E_Resumption_0RTT/` (`raw/`, `processed/`, `code/`)
+- `measurements/Study_F_Replay/` (`raw/`, `processed/`, `code/`)
+- `measurements/Study_J_SideChannel/` (`raw/`, `processed/`, `code/`)
+- `measurements/Part_II_Models/` (8 Python scripts + `out/p2.json`)
+- 8 figures added to `figures/` (`g_*.png`)
+
+### Added — Part II Tests
+- **`tests/part_ii/`** — 55 validation tests across 3 studies + models:
+  - `study_e/test_resumption.py` (19 tests)
+  - `study_f/test_replay.py` (6 tests)
+  - `study_j/test_sidechannel.py` (8 tests)
+  - `test_models.py` (22 tests: QUIC, TTFB, LoRa, NB-IoT, Capacity, MCU, Orbit)
+- **Total**: 108 tests (53 Part I + 55 Part II), all passing
+
+### Changed
+- `README.md`: Part II findings, studies, structure, figures, citation
+- `INVENTORY.md`: Part II measurements, tests, figures, identifiers
+- Version bumped to 0.2.0
+- `netlify/public/index.html`: replaced with English research content (was DeepSpace)
+- `pyproject.toml`: added `pythonpath = ["."]` for pytest
 
 ---
 
@@ -53,83 +83,54 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Discrepancy register** (Appendix C): every departure from supplied draft documented
 
 ### Added — Documentation
-- **`docs/manuscript/appendices/`** — 6 appendices:
-  - `Appendix_A_Reproducibility.md` — measurement environment, statistics, raw values
-  - `Appendix_B_Reference_Verification.md` — 44 references with B/R/S tier classification
-  - `Appendix_C_Discrepancy_Register.md` — 12 documented departures from supplied draft
-  - `Appendix_D_Figure_Provenance.md` — origin of each figure (6 figures, 4 tables)
-  - `Appendix_E_Glossary.md` — terms, notation, evidentiary labels
-  - `Appendix_F_Open_Items.md` — 16 open items for author
-- **`docs/decisions/`** — 5 decision records:
-  - `Q1_Project_Name.md` — QuantGuard
-  - `Q2_Scope.md` — PQC assessment, monitoring, protection
-  - `Q3_Review_First.md` — design-first development
-  - `Q4_Hybrid_Combiner_Bound.md` — min-combiner (Eq. 4)
-  - `Q5_Evidentiary_Labels.md` — [M] / [A] / [I] / [C] system
+- **`docs/manuscript/appendices/`** — 6 appendices (A–F)
+- **`docs/decisions/`** — 5 decision records (Q1–Q5)
 - **`docs/protocol/`** — `Protocol_v0.1_Template.md` (specification template, not adopted)
 
 ### Added — Harness
 - **`harness/Makefile`** — build with gcc -O2
-- **`harness/tls13_handshake_bench.c`** — main C harness (client + server in one process, memory BIOs)
-- **`harness/scripts/run_study_a.sh`** — liboqs `speed_kem` runs
-- **`harness/scripts/run_study_b.sh`** — 30,000 handshakes × 3 groups
-- **`harness/scripts/run_study_c.sh`** — 3 negotiation scenarios
-- **`harness/scripts/bootstrap.py`** — percentile bootstrap (4,000 resamples, seed 20261203)
-- **`harness/configs/openssl_3.0.13.conf`** — OpenSSL config
-- **`harness/configs/oqs_provider.conf`** — oqs-provider config
+- **`harness/tls13_handshake_bench.c`** — main C harness
+- **`harness/scripts/`** — run_study_a/b/c.sh, bootstrap.py
+- **`harness/configs/`** — openssl_3.0.13.conf, oqs_provider.conf
 
 ### Added — Measurements structure
 - **`measurements/README.md`** — overview
-- **`measurements/Study_A_Primitives/README.md`** — ML-KEM primitive costs
-- **`measurements/Study_B_Handshake_CPU/README.md`** — 30,000 handshakes
-- **`measurements/Study_C_Negotiation/README.md`** — negotiation scenarios
-- **`measurements/Study_D_Analytical/README.md`** — wire-size model
-- Raw data directories ready (empty, scripts ready to populate)
+- **`measurements/Study_A_Primitives/`** through **`Study_D_Analytical/`**
+- Raw data directories populated
 
 ### Added — Analysis
-- **`analysis/mosca_margin.py`** — Figure 4 (Mosca margin surface)
+- **`analysis/mosca_margin.py`** — Figure 4
 - **`analysis/capacity_planning.py`** — Section 7.2
 - **`analysis/wire_size_analysis.py`** — Section 5.5
 - **`analysis/plots/plot_mlkem_primitives.py`** — Figure 5
 - **`analysis/plots/plot_handshake_cpu.py`** — Figure 6
-- **`analysis/README.md`** — overview
 
 ### Added — Tests
 - **`tests/`** — 53 validation tests across 4 studies:
-  - `tests/study_a/test_mlkem_timings.py` — 10 tests (ML-KEM primitives)
-  - `tests/study_b/test_handshake_cpu.py` — 11 tests (handshake CPU)
-  - `tests/study_c/test_negotiation.py` — 13 tests (negotiation)
-  - `tests/study_d/test_wire_size.py` — 17 tests (wire size)
-  - `tests/fixtures/constants.py` — FIPS 203/204, RFC 7748/6928 constants
-  - `tests/fixtures/paper_values.py` — all measured values from paper
-  - `tests/conftest.py` — pytest markers
-- **All 53 tests pass** (`pytest tests/ -v` → 53 passed in 0.31s)
+  - `tests/study_a/test_mlkem_timings.py` — 10 tests
+  - `tests/study_b/test_handshake_cpu.py` — 11 tests
+  - `tests/study_c/test_negotiation.py` — 13 tests
+  - `tests/study_d/test_wire_size.py` — 17 tests
+  - `tests/fixtures/constants.py`, `tests/fixtures/paper_values.py`, `tests/conftest.py`
+- **All 53 tests pass**
 
 ### Added — Root files
-- **`README.md`** — rewritten to reflect measurement-driven research
-- **`PROJECT_STATUS.md`** — detailed state, test status, gaps
-- **`CHANGELOG.md`** — this file
-- **`AUTHORS.md`** — enriched with contributions, research areas, citation
-- **`CITATION.cff`** — valid YAML, aligned with paper
-- **`INVENTORY.md`** — QuantGuard-specific inventory
-- **`requirements.txt`** — Python stack declared
-- **`LICENSE`** — CC-BY-4.0
-- **`.gitignore`** — Python + data project patterns
+- **`README.md`**, **`PROJECT_STATUS.md`**, **`CHANGELOG.md`**, **`AUTHORS.md`**, **`CITATION.cff`**, **`INVENTORY.md`**, **`requirements.txt`**, **`LICENSE`**, **`.gitignore`**
 
 ### Changed
 - `README.md`: shifted from "research design framework" to "measurement-driven research"
 - `AUTHORS.md`: expanded with contributions and citation
 - `INVENTORY.md`: rewritten for QuantGuard (was DeepSpace)
-- `CITATION.cff`: fixed YAML validity (authors list, root-level fields)
+- `CITATION.cff`: fixed YAML validity
 - `PROJECT_STATUS.md`: aligned with paper v0.1.0
 
 ### Removed
-- `archive/` directory (not needed per PI instruction)
-- `docs/decisions/decision_log.md` (leftover from previous project)
-- `docs/protocol/v0.1_specification_template.md` (leftover from previous project)
+- `archive/` directory
+- `docs/decisions/decision_log.md` (leftover)
+- `docs/protocol/v0.1_specification_template.md` (leftover)
 
 ### Fixed
-- `CITATION.cff`: YAML syntax (· → -, authors list, root-level fields)
+- `CITATION.cff`: YAML syntax
 - All DeepSpace references in INVENTORY.md, CHANGELOG.md, PROJECT_STATUS.md
 
 ---

@@ -38,3 +38,13 @@ configs/local/
 # === OS ===
 .DS_Store
 Thumbs.db
+
+# Project-specific
+_tmp/
+*.bak
+*.old
+*.v0.1.0.bak
+*.v0.2.0.bak
+netlify/public/_tmp/
+__pycache__/
+.pytest_cache/

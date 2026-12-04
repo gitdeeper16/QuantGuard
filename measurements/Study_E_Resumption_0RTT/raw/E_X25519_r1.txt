@@ -1,0 +1,9 @@
+mode=full group=X25519 N=3000 bytes_c2s=287 bytes_s2c=843 flights=4 first_c2s=207 early_accepted=0
+  client_cpu_us mean=473.66 median=429.70 p5=324.18 p95=733.77
+  server_cpu_us mean=240.31 median=218.89 p5=165.60 p95=368.18
+mode=resume group=X25519 N=3000 bytes_c2s=382 bytes_s2c=328 flights=4 first_c2s=302 early_accepted=0
+  client_cpu_us mean=203.07 median=186.71 p5=141.10 p95=307.00
+  server_cpu_us mean=203.82 median=186.21 p5=140.55 p95=310.42
+mode=zrtt group=X25519 N=3000 bytes_c2s=477 bytes_s2c=332 flights=4 first_c2s=377 early_accepted=1
+  client_cpu_us mean=220.45 median=202.06 p5=151.91 p95=336.89
+  server_cpu_us mean=220.11 median=202.13 p5=152.85 p95=331.92

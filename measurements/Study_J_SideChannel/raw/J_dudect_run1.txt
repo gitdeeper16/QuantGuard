@@ -1,0 +1,3 @@
+exp=0(decaps fixed vs fresh-valid ct) N=200000 median_cycles fixed=22316 other=22332  t(uncropped)=0.52  t(crop<=p50)=1.13  t(crop<=p75)=-1.16  t(crop<=p90)=-0.37  t(crop<=p99)=0.19
+exp=1(decaps fixed vs random-invalid ct) N=200000 median_cycles fixed=17792 other=17798  t(uncropped)=2.09  t(crop<=p50)=-10.45  t(crop<=p75)=1.98  t(crop<=p90)=-0.84  t(crop<=p99)=0.44
+exp=2(POSITIVE CONTROL leaky compare) N=200000 median_cycles fixed=596 other=36  t(uncropped)=179.89  t(crop<=p50)=-nan  t(crop<=p75)=70367.28  t(crop<=p90)=70367.28  t(crop<=p99)=24034.14
