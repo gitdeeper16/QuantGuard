@@ -1,0 +1,40 @@
+{
+  "name": "QuantGuard",
+  "full_name": "QuantGuard: A Measurement-Driven Research Framework for Post-Quantum Cryptographic Transition",
+  "version": "0.1.0",
+  "date": "2026-12-03",
+  "author": "Samir Baladi",
+  "affiliation": "Ronin Institute / Rite of Renaissance",
+  "orcid": "0009-0003-8903-0029",
+  "email": "gitdeeper@gmail.com",
+  "website": "https://quantguard.netlify.app",
+  "github": "https://github.com/gitdeeper16/QuantGuard",
+  "zenodo_doi": "10.5281/zenodo.24766430",
+  "license": "CC BY 4.0",
+  "status": "Research Paper v0.1.0 Complete \u2014 53 Tests Passing \u2014 Reproducibility Verified",
+  "research_questions": 4,
+  "research_axes": 5,
+  "figures": 15,
+  "tests": {
+    "total": 53,
+    "passing": 53
+  },
+  "measurements": {
+    "study_a": "ML-KEM primitives (liboqs speed_kem)",
+    "study_b": "30,000 handshakes x 3 groups",
+    "study_c": "3,000 handshakes x 6 scenarios",
+    "study_d": "Wire-size + TCP-flight model"
+  },
+  "key_findings": [
+    "Hybrid adds +72 us median total CPU per handshake vs. X25519 (+12%)",
+    "Wire overhead: +1,176 B (client), +1,087 B (server)",
+    "No extra round trip with ECDSA leaf under 10-segment window",
+    "HelloRetryRequest penalty: 5 flights instead of 3 (+1 RTT)",
+    "ML-DSA-65 two-cert chain: 15.7 kB server flight (above 14.5 kB)",
+    "15-28% latency penalty claim not reproduced"
+  ],
+  "protocol_v01": "Specification template, not adopted",
+  "protocol_v02": "Not yet published",
+  "integrated_implementation": "Not authorized",
+  "figshare_doi": "10.6084/m9.figshare.35203780"
+}

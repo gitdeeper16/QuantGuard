@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports — QuantGuard v0.1.0</title>
+<meta name="description" content="Reports for QuantGuard: experimental programme, six canonical findings, threats to validity, OSF registration, appendices A–F, documentation map, and citation. Version 0.1.0.">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2371d'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h10' stroke='%23f3efe6' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3efe6; --paper2:#eae4d6; --card:#fbf9f3; --ink:#15181f; --ink2:#4a4f5c; --rule:#cfc7b4;
+  --red:#c2371d; --teal:#0e6b66; --gold:#9a6b00; --night:#10141c; --night-ink:#e9e4d6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --rail:230px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--red);text-underline-offset:3px}
+a:hover{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+code{font-family:var(--mono);font-size:.84em;background:var(--paper2);border:1px solid var(--rule);padding:1px 6px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--night-ink);border-bottom:3px solid var(--red)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 20px;gap:12px}
+.brand{font-family:var(--mono);font-weight:700;letter-spacing:.04em;color:#fff;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.brand i{font-style:normal;color:var(--red)}
+.top nav ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+.top nav a{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#c9c3b3;text-decoration:none;padding:8px 10px;display:block}
+.top nav a:hover,.top nav a.on{color:#fff;background:#232834}
+
+/* layout */
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);max-width:1240px;margin:0 auto}
+.rail{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:28px 18px 28px 22px;border-right:1px solid var(--rule);font-family:var(--mono);font-size:.76rem}
+.rail h6{margin:0 0 12px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.rail ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.rail li{counter-increment:s}
+.rail li a{display:block;padding:7px 0;color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--rule)}
+.rail li a::before{content:counter(s,decimal-leading-zero) "  ";color:var(--red)}
+.rail li a:hover{color:var(--ink)}
+.rail .st{margin-top:22px;padding:12px;border:1px solid var(--ink);background:var(--card);line-height:1.5}
+.rail .st b{display:block;color:var(--red);letter-spacing:.1em;font-size:.68rem;text-transform:uppercase;margin-bottom:4px}
+main{padding:0 clamp(20px,4vw,56px) 40px;min-width:0}
+section{padding:60px 0 8px;border-top:1px solid var(--rule)}
+section:first-child{border-top:0}
+.sec-n{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+h2{font-size:clamp(1.55rem,3.2vw,2.15rem);line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:0 0 4px;font-family:var(--sans);font-weight:700}
+.intro{color:var(--ink2);max-width:720px;margin:0 0 26px}
+.mono{font-family:var(--mono)}
+
+/* hero */
+.hero{padding:54px 0 40px}
+.stamp{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--red);color:var(--red);padding:4px 10px;transform:rotate(-1.2deg);margin-bottom:22px}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;margin:0 0 14px;letter-spacing:-.035em;font-weight:700}
+h1 em{font-style:normal;color:var(--red)}
+.sub{font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.35;max-width:760px;margin:0 0 14px;font-style:italic}
+.lead{max-width:720px;color:var(--ink2);margin:0 0 10px}
+.meta{font-family:var(--mono);font-size:.8rem;color:var(--ink2);margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);padding:10px 16px;background:transparent;display:inline-block}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn.p:hover{background:var(--ink);border-color:var(--ink)}
+
+/* readout */
+.readout{margin-top:34px;background:var(--night);color:var(--night-ink);border-radius:4px;font-family:var(--mono);font-size:.82rem;overflow:hidden}
+.readout .bar{display:flex;justify-content:space-between;padding:8px 14px;background:#1b212c;color:#8f98aa;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.readout dl{margin:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.readout dl div{padding:16px 14px;border-right:1px solid #232a37}
+.readout dl div:last-child{border-right:0}
+.readout dt{color:#8f98aa;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.readout dd{margin:0;font-size:1.05rem;color:#fff;font-weight:700;overflow-wrap:anywhere}
+.readout dd.g{color:#6fe0b0}.readout dd.a{color:#f2c25c}.readout dd.c{color:#6cc9d6}
+
+/* callouts / cards */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+.note{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--red);padding:16px 20px}
+.note.t{border-left-color:var(--teal)}
+.note b.h{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;display:block;color:var(--red);margin-bottom:4px}
+.note.t b.h{color:var(--teal)}
+blockquote.q{margin:0 0 22px;padding:6px 0 6px 24px;border-left:4px solid var(--ink);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.4;font-style:italic;max-width:800px}
+.card{background:var(--card);border:1px solid var(--ink);padding:18px;position:relative}
+.card .num{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--rule);line-height:1;display:block;margin-bottom:8px}
+.card p{margin:6px 0 0;color:var(--ink2);font-size:.92rem;line-height:1.5}
+.stat{text-align:center}
+.stat .n{font-family:var(--mono);font-size:2.2rem;font-weight:800;line-height:1;color:var(--red)}
+.stat p{margin:8px 0 0;color:var(--ink2);font-size:.85rem}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--ink);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--ink);color:#e9e4d6;font-family:var(--mono);font-weight:600;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 8px;border:1px solid var(--ink2);color:var(--ink2);white-space:nowrap}
+.tag.g{border-color:var(--teal);color:var(--teal)}
+.tag.a{border-color:var(--gold);color:var(--gold)}
+.tag.c{border-color:var(--red);color:var(--red)}
+.tag.s{border-style:dashed}
+
+pre{background:var(--night);color:var(--night-ink);padding:18px;overflow-x:auto;font:.84rem/1.6 var(--mono);border-radius:4px;margin:0 0 14px}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.cite{background:var(--card);border:1px solid var(--ink);padding:18px 20px;font-size:.95rem}
+.colophon{margin-top:56px;padding:36px 0;border-top:3px double var(--ink);text-align:center;color:var(--ink2)}
+.colophon h2{font-size:1.2rem;color:var(--ink);margin-bottom:4px}
+
+footer{background:var(--ink);color:#c9c3b3;padding:44px 0 24px}
+footer .in{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{margin:0 0 12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-family:var(--sans);font-size:.92rem}
+footer a{color:#c9c3b3;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.copy{margin-top:30px;padding-top:16px;border-top:1px solid #2b3140;text-align:center;font-family:var(--mono);font-size:.76rem}
+
+@media (max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  .rail{display:none}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .readout dl{grid-template-columns:repeat(2,1fr)}
+  .readout dl div{border-bottom:1px solid #232a37}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .g2,.g4,.fcols{grid-template-columns:1fr}
+  .top .in{padding:0 8px}
+  .brand{font-size:.8rem}
+  .top nav a{padding:8px 6px;font-size:.66rem;letter-spacing:.03em}
+  .readout dl{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html" aria-label="QuantGuard home">QUANT<i>/</i>GUARD</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="reports.html" class="on">Reports</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="On this page">
+    <h6>Index</h6>
+    <ol>
+      <li><a href="#programme">Experimental programme</a></li>
+      <li><a href="#findings">Key findings</a></li>
+      <li><a href="#threats">Threats to validity</a></li>
+      <li><a href="#osf">OSF registration</a></li>
+      <li><a href="#appendices">Appendices</a></li>
+      <li><a href="#map">Documentation map</a></li>
+      <li><a href="#citation">Citation</a></li>
+    </ol>
+    <div class="st"><b>Decision (E)</b>Under review. No peer review or replication yet.</div>
+  </aside>
+
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <span class="stamp">Reports · v0.1.0 · 4 studies · 53 tests · 15 figures</span>
+  <h1>Reports</h1>
+  <p class="sub">Experimental programme, six canonical findings, threats to validity, OSF registration, and citation</p>
+  <p class="lead">A consolidated view of what the repository documents at v0.1.0: four measurement and analytical studies, the reproducibility snapshot, the six canonical findings (plus two additional from README), the threats to validity, the OSF registration, the six appendices, and the citation record.</p>
+  <div class="readout" role="list" aria-label="Reports status">
+    <div class="bar"><span>readout · reports · v0.1.0</span><span>2026-12-03</span></div>
+    <dl>
+      <div role="listitem"><dt>Studies</dt><dd class="c">4 · A/B/C/D</dd></div>
+      <div role="listitem"><dt>Handshakes</dt><dd class="g">108,000</dd></div>
+      <div role="listitem"><dt>Findings</dt><dd class="a">6 + 2</dd></div>
+      <div role="listitem"><dt>Appendices</dt><dd class="c">A–F</dd></div>
+    </dl>
+  </div>
+</div>
+
+<!-- EXPERIMENTAL PROGRAMME -->
+<section id="programme">
+  <p class="sec-n">01 · Experimental programme</p>
+  <h2>Four studies, 90,000 + 18,000 handshakes</h2>
+  <p class="intro">Study B is the main comparison (30,000 TLS 1.3 handshakes per group across three key-exchange groups). Studies A and C support its interpretation; Study D is analytical. The full dataset is archived in <code>measurements/</code>.</p>
+
+  <div class="grid g4">
+    <div class="card stat"><div class="n">90k</div><p>Study B<br>30,000 × 3 groups</p></div>
+    <div class="card stat"><div class="n">18k</div><p>Study C<br>3,000 × 6 scenarios</p></div>
+    <div class="card stat"><div class="n">53</div><p>Tests passing<br>53 / 53</p></div>
+    <div class="card stat"><div class="n">0.00</div><p>Reproducibility diff<br>all 9 medians</p></div>
+  </div>
+
+  <h3 style="margin:32px 0 10px">Study-by-study summary</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Study</th><th>Focus</th><th class="c">Sample</th><th class="c">Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b></td><td>ML-KEM primitives (liboqs <code>speed_kem</code>)</td><td class="c">2 × 3 s runs</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+        <tr><td><b>B</b></td><td>TLS 1.3 handshake CPU (X25519, ML-KEM-768, X25519MLKEM768)</td><td class="c">30,000 × 3</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+        <tr><td><b>C</b></td><td>Negotiation behavior across 6 scenarios</td><td class="c">3,000 × 6</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+        <tr><td><b>D</b></td><td>Wire-size and TCP-flight model (ML-DSA sizes from FIPS 204)</td><td class="c">Analytical</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:32px 0 10px">Measurement environment (frozen)</h3>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td>OS</td><td>Linux (Termux, Android)</td></tr>
+        <tr><td>OpenSSL</td><td>3.0.13</td></tr>
+        <tr><td>oqs-provider</td><td>0.7.0</td></tr>
+        <tr><td>liboqs</td><td>0.10.0</td></tr>
+        <tr><td>Python</td><td>3.11</td></tr>
+        <tr><td>Seed</td><td>Fixed (<code>20261203</code>)</td></tr>
+        <tr><td>Bootstrap</td><td>4,000 resamples</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note t" style="margin-top:22px">
+    <b class="h">Reproducibility snapshot</b>
+    Median CPU diff (3 groups × 3 metrics) = <code>0.00</code>; bootstrap CI (total CPU) = <code>[71.08, 73.83] µs</code> (paper: <code>[71, 74]</code>); CLES = <code>0.711</code> (paper: <code>0.71</code>); test suite = <code>53 / 53 passed</code>.
+  </div>
+</section>
+
+<!-- KEY FINDINGS -->
+<section id="findings">
+  <p class="sec-n">02 · Key findings</p>
+  <h2>Six canonical findings (project.json) · eight total (README)</h2>
+  <p class="intro">The six findings below are the canonical set in <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/netlify/public/project.json"><code>project.json</code></a>. The <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/README.md">README</a> reports eight, including two additional analytical results (Mosca classes 4–5, class 3). Every number carries one of four labels: <span class="tag c">[M]</span> measured, <span class="tag a">[A]</span> analytical, <span class="tag s">[I]</span> illustrative, <span class="tag">[C]</span> cited.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="c">#</th><th>Finding</th><th class="c">Label</th><th class="c">Source</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>Hybrid cost: <b>+72 µs</b> median total CPU per handshake vs. X25519 (+12%); 95% bootstrap interval <b>71–74 µs</b></td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B</td></tr>
+        <tr><td class="c">2</td><td>Wire overhead: <b>+1,176 B</b> (client) and <b>+1,087 B</b> (server) per flight</td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B</td></tr>
+        <tr><td class="c">3</td><td>No extra round trip with ECDSA leaf under initial window of ten segments</td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B/C</td></tr>
+        <tr><td class="c">4</td><td>HelloRetryRequest penalty: <b>+1 RTT</b> (5 flights instead of 3) when client offers hybrid and server supports only X25519</td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study C</td></tr>
+        <tr><td class="c">5</td><td>ML-DSA-65 two-cert chain: computed <b>15.7 kB</b> server flight — above the 14.5 kB initial window</td><td class="c"><span class="tag a">[A]</span></td><td class="c">Study D</td></tr>
+        <tr><td class="c">6</td><td>15–28% latency-penalty claim from the supplied draft <b>not reproduced</b></td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:26px 0 10px">Additional from README</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="c">#</th><th>Finding</th><th class="c">Label</th></tr></thead>
+      <tbody>
+        <tr><td class="c">7</td><td>Corrected hybrid bound (paper Eq. 4): <code>Adv_Hyb ≤ min{Adv_cl, Adv_pq} + Adv_KDF</code> — the supplied draft's sum bound is vacuous when one component fails</td><td class="c"><span class="tag a">[A]</span></td></tr>
+        <tr><td class="c">8</td><td>Mosca margin ranking robust for classes 4–5 (exposed for all Z) and 1–2 (never exposed); class 3 is Z-sensitive</td><td class="c"><span class="tag a">[A]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- THREATS TO VALIDITY -->
+<section id="threats">
+  <p class="sec-n">03 · Threats to validity</p>
+  <h2>Six documented threats</h2>
+  <p class="intro">Documented per T1–T6 in the paper. Not all threats have equal weight; the largest is the absence of independent replication (T6).</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="c">#</th><th>Threat</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>T1</b></td><td>Measurement environment</td><td>Single-host measurements (Linux/Termux); cross-platform replication pending.</td></tr>
+        <tr><td class="c"><b>T2</b></td><td>Version pinning</td><td>OpenSSL 3.0.13 + oqs-provider 0.7.0; newer versions may differ.</td></tr>
+        <tr><td class="c"><b>T3</b></td><td>Illustrative figures</td><td>All nine figures in <code>figures/conceptual/</code> are plans of analysis or conceptual diagrams <span class="tag s">[I]</span>; real data is in <code>measurements/</code>.</td></tr>
+        <tr><td class="c"><b>T4</b></td><td>Analytical wire-size model</td><td>ML-DSA sizes from FIPS 204; no measured ML-DSA handshakes yet.</td></tr>
+        <tr><td class="c"><b>T5</b></td><td>Bootstrap seed</td><td>4,000 resamples with seed <code>20261203</code>; different seeds may shift CIs marginally.</td></tr>
+        <tr><td class="c"><b>T6</b></td><td>Author-on-author reasoning</td><td>The hypothesis and the protocol were written by the same author.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note t">
+    <b class="h">None of these threats invalidates the measurements</b>
+    They bound what the measurements can support: single-host cost, one authentication type, no network, no independent replication.
+  </div>
+</section>
+
+<!-- OSF REGISTRATION -->
+<section id="osf">
+  <p class="sec-n">04 · Pre-registration</p>
+  <h2>OSF registration</h2>
+  <p class="intro">The OSF pre-registration record (34 KB) documents the hypotheses, sampling plan, variables, and analysis plan before execution. It is archived at <a href="https://doi.org/10.17605/OSF.IO/W4S7Y">10.17605/OSF.IO/W4S7Y</a> and mirrored in <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/OSF_REGISTRATION.md"><code>OSF_REGISTRATION.md</code></a>.</p>
+  <div class="note t">
+    <b class="h">What it covers</b>
+    Research questions (RQ1–RQ4), the four studies (A/B/C/D), the measurement protocol, the statistical protocol (bootstrap, seed, effect size), the falsification criteria, and the authorization principle.
+  </div>
+  <p class="btns" style="margin-top:22px"><a class="btn" href="https://doi.org/10.17605/OSF.IO/W4S7Y">View on OSF →</a> <a class="btn" href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/OSF_REGISTRATION.md">Read OSF_REGISTRATION.md →</a></p>
+</section>
+
+<!-- APPENDICES -->
+<section id="appendices">
+  <p class="sec-n">05 · Appendices</p>
+  <h2>Six appendices (A–F)</h2>
+  <p class="intro">All appendices are in <a href="https://github.com/gitdeeper16/QuantGuard/tree/HEAD/docs/manuscript/appendices"><code>docs/manuscript/appendices/</code></a>. Each covers one aspect of the paper's supporting material.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Appendix</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/docs/manuscript/appendices/Appendix_A_Reproducibility.md"><code>A — Reproducibility</code></a></td><td>Setup, versions, commit hashes, raw statistics</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/docs/manuscript/appendices/Appendix_B_Reference_Verification.md"><code>B — Reference Verification</code></a></td><td>Source tiers (B/R/S), verification status</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/docs/manuscript/appendices/Appendix_C_Discrepancy_Register.md"><code>C — Discrepancy Register</code></a></td><td>Every departure from the supplied draft, with reason</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/docs/manuscript/appendices/Appendix_D_Figure_Provenance.md"><code>D — Figure Provenance</code></a></td><td>Origin of each of the 15 figures</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/docs/manuscript/appendices/Appendix_E_Glossary.md"><code>E — Glossary</code></a></td><td>Terms and notation</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/docs/manuscript/appendices/Appendix_F_Open_Items.md"><code>F — Open Items</code></a></td><td>Items the author must supply or confirm</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- DOCUMENTATION MAP -->
+<section id="map">
+  <p class="sec-n">06 · Documentation map</p>
+  <h2>Where each record lives</h2>
+  <p class="intro">Take the detailed state of any study or artifact from its own record rather than inferring it from this page.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Document</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/README.md"><code>README.md</code></a></td><td>Project description, scope, evidentiary labels, key findings, installation, CLI.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/PROJECT_STATUS.md"><code>PROJECT_STATUS.md</code></a></td><td>Detailed project state, five axes, fixed decisions Q1–Q5, authorization record.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/CHANGELOG.md"><code>CHANGELOG.md</code></a></td><td>Version history.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/CITATION.cff"><code>CITATION.cff</code></a></td><td>Machine-readable citation metadata.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/INVENTORY.md"><code>INVENTORY.md</code></a></td><td>Repository inventory and artifact references.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/AUTHORS.md"><code>AUTHORS.md</code></a></td><td>Authorship and contribution record.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/OSF_REGISTRATION.md"><code>OSF_REGISTRATION.md</code></a></td><td>OSF pre-registration record (34 KB).</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/tree/HEAD/docs/manuscript/appendices"><code>docs/manuscript/appendices/</code></a></td><td>Appendices A–F.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/tree/HEAD/docs/decisions"><code>docs/decisions/</code></a></td><td>Q1–Q5 decision log.</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/tree/HEAD/docs/protocol"><code>docs/protocol/</code></a></td><td>Protocol v0.1 template (not adopted).</td></tr>
+        <tr><td><a href="https://github.com/gitdeeper16/QuantGuard/tree/HEAD/measurements"><code>measurements/</code></a></td><td>Raw and processed data for Studies A–D (2.2 MB).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CITATION -->
+<section id="citation">
+  <p class="sec-n">07 · Citation</p>
+  <h2>How to cite this version</h2>
+  <div class="cite">
+    <b>APA</b><br>
+    Baladi, S. (2026). <em>QuantGuard: A Measurement-Driven Research Framework for Post-Quantum Cryptographic Transition</em> (Version 0.1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.24766430">https://doi.org/10.5281/zenodo.24766430</a>
+  </div>
+  <h3 style="margin:26px 0 10px">BibTeX (protocol)</h3>
+  <pre><code>@misc{baladi2026quantguard,
+  author    = {Baladi, Samir},
+  title     = {QuantGuard: A Measurement-Driven Research Framework for Post-Quantum Cryptographic Transition},
+  year      = {2026},
+  version   = {0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24766430},
+  url       = {https://doi.org/10.5281/zenodo.24766430},
+  note      = {OSF Preregistration: 10.17605/OSF.IO/W4S7Y.
+               Figshare: 10.6084/m9.figshare.35203780}
+}</code></pre>
+  <h3 style="margin:26px 0 10px">BibTeX (Python package)</h3>
+  <pre><code>@misc{baladi2026quantguard_pypi,
+  author       = {Baladi, Samir},
+  title        = {{pqguard}: Python Package for the QuantGuard Protocol},
+  year         = {2026},
+  month        = {December},
+  howpublished = {Python Package Index (PyPI)},
+  url          = {https://pypi.org/project/pqguard/},
+  note         = {Install: pip install pqguard. Import name: quantguard. MIT License.}
+}</code></pre>
+
+  <h3 style="margin:26px 0 10px">Identifiers</h3>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td>Zenodo (paper + code)</td><td><a href="https://doi.org/10.5281/zenodo.24766430">10.5281/zenodo.24766430</a></td></tr>
+        <tr><td>OSF preregistration</td><td><a href="https://doi.org/10.17605/OSF.IO/W4S7Y">10.17605/OSF.IO/W4S7Y</a></td></tr>
+        <tr><td>Figshare (alternative DOI)</td><td><a href="https://doi.org/10.6084/m9.figshare.35203780">10.6084/m9.figshare.35203780</a></td></tr>
+        <tr><td>PyPI package</td><td><a href="https://pypi.org/project/pqguard/">pqguard v0.1.0</a></td></tr>
+        <tr><td>ORCID (PI)</td><td><a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a></td></tr>
+        <tr><td>Website</td><td><a href="https://quantguard.netlify.app">quantguard.netlify.app</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="colophon">
+    <h2>QuantGuard</h2>
+    <p>A measurement-driven research framework for post-quantum cryptographic transition.</p>
+    <p class="mono" style="font-size:.8rem">Version 0.1.0 · December 2026</p>
+  </div>
+</section>
+</main>
+</div>
+
+<footer>
+  <div class="in">
+    <div class="fcols">
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper16/QuantGuard">GitHub</a></li>
+          <li><a href="https://gitlab.com/gitdeeper16/QuantGuard">GitLab</a></li>
+          <li><a href="https://gitea.com/gitdeeper16/QuantGuard">Gitea</a></li>
+          <li><a href="https://codeberg.org/gitdeeper16/QuantGuard">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper16/QuantGuard">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://pypi.org/project/pqguard/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24766430">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/W4S7Y">OSF Preregistration</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.35203780">Figshare DOI</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+        </ul>
+      </div>
+    </div>
+     <p class="copy">© 2026 QuantGuard | Samir Baladi | CC-BY-4.0</p>
+  </div>
+</footer>
+
+</body>
+</html>

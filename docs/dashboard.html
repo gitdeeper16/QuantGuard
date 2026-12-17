@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — QuantGuard v0.1.0</title>
+<meta name="description" content="QuantGuard dashboard: four studies, 90,000 handshakes, 15 figures, six canonical findings, OSF registration, reproducibility snapshot, and authorization state at v0.1.0.">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2371d'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h10' stroke='%23f3efe6' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3efe6; --paper2:#eae4d6; --card:#fbf9f3; --ink:#15181f; --ink2:#4a4f5c; --rule:#cfc7b4;
+  --red:#c2371d; --teal:#0e6b66; --gold:#9a6b00; --night:#10141c; --night-ink:#e9e4d6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --rail:230px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--red);text-underline-offset:3px}
+a:hover{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+code{font-family:var(--mono);font-size:.84em;background:var(--paper2);border:1px solid var(--rule);padding:1px 6px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+
+.top{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--night-ink);border-bottom:3px solid var(--red)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 20px;gap:12px}
+.brand{font-family:var(--mono);font-weight:700;letter-spacing:.04em;color:#fff;text-decoration:none;font-size:.95rem;white-space:nowrap}
+.brand i{font-style:normal;color:var(--red)}
+.top nav ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+.top nav a{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#c9c3b3;text-decoration:none;padding:8px 10px;display:block}
+.top nav a:hover,.top nav a.on{color:#fff;background:#232834}
+
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);max-width:1240px;margin:0 auto}
+.rail{position:sticky;top:55px;align-self:start;height:calc(100vh - 55px);overflow:auto;padding:28px 18px 28px 22px;border-right:1px solid var(--rule);font-family:var(--mono);font-size:.76rem}
+.rail h6{margin:0 0 12px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.rail ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.rail li{counter-increment:s}
+.rail li a{display:block;padding:7px 0;color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--rule)}
+.rail li a::before{content:counter(s,decimal-leading-zero) "  ";color:var(--red)}
+.rail li a:hover{color:var(--ink)}
+.rail .st{margin-top:22px;padding:12px;border:1px solid var(--ink);background:var(--card);line-height:1.5}
+.rail .st b{display:block;color:var(--red);letter-spacing:.1em;font-size:.68rem;text-transform:uppercase;margin-bottom:4px}
+main{padding:0 clamp(20px,4vw,56px) 40px;min-width:0}
+section{padding:60px 0 8px;border-top:1px solid var(--rule)}
+section:first-child{border-top:0}
+.sec-n{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+h2{font-size:clamp(1.55rem,3.2vw,2.15rem);line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:0 0 4px;font-family:var(--sans);font-weight:700}
+.intro{color:var(--ink2);max-width:720px;margin:0 0 26px}
+.mono{font-family:var(--mono)}
+
+.hero{padding:54px 0 40px}
+.stamp{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--red);color:var(--red);padding:4px 10px;transform:rotate(-1.2deg);margin-bottom:22px}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;margin:0 0 14px;letter-spacing:-.035em;font-weight:700}
+h1 em{font-style:normal;color:var(--red)}
+.sub{font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.35;max-width:760px;margin:0 0 14px;font-style:italic}
+.lead{max-width:720px;color:var(--ink2);margin:0 0 10px}
+.meta{font-family:var(--mono);font-size:.8rem;color:var(--ink2);margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);padding:10px 16px;background:transparent;display:inline-block}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn.p:hover{background:var(--ink);border-color:var(--ink)}
+
+.readout{margin-top:34px;background:var(--night);color:var(--night-ink);border-radius:4px;font-family:var(--mono);font-size:.82rem;overflow:hidden}
+.readout .bar{display:flex;justify-content:space-between;padding:8px 14px;background:#1b212c;color:#8f98aa;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.readout dl{margin:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.readout dl div{padding:16px 14px;border-right:1px solid #232a37}
+.readout dl div:last-child{border-right:0}
+.readout dt{color:#8f98aa;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.readout dd{margin:0;font-size:1.05rem;color:#fff;font-weight:700;overflow-wrap:anywhere}
+.readout dd.g{color:#6fe0b0}.readout dd.a{color:#f2c25c}.readout dd.c{color:#6cc9d6}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+.note{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--red);padding:16px 20px}
+.note.t{border-left-color:var(--teal)}
+.note b.h{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;display:block;color:var(--red);margin-bottom:4px}
+.note.t b.h{color:var(--teal)}
+blockquote.q{margin:0 0 22px;padding:6px 0 6px 24px;border-left:4px solid var(--ink);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.4;font-style:italic;max-width:800px}
+.card{background:var(--card);border:1px solid var(--ink);padding:18px;position:relative}
+.card .num{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--rule);line-height:1;display:block;margin-bottom:8px}
+.card p{margin:6px 0 0;color:var(--ink2);font-size:.92rem;line-height:1.5}
+.stat{text-align:center}
+.stat .n{font-family:var(--mono);font-size:2.2rem;font-weight:800;line-height:1;color:var(--red)}
+.stat p{margin:8px 0 0;color:var(--ink2);font-size:.85rem}
+
+.progress-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:1rem 0}
+.phase{border:1px solid var(--ink);border-radius:4px;padding:12px 8px;text-align:center;background:var(--card);font-family:var(--mono);font-size:.78rem;font-weight:600}
+.phase small{display:block;font-weight:400;color:var(--ink2);margin-top:2px;font-size:.68rem}
+.phase.done{border-color:var(--teal);background:rgba(14,107,102,.08)}
+.phase.inter{border-color:var(--gold);background:rgba(154,107,0,.08)}
+.phase.todo{border-style:dashed;color:var(--ink2)}
+
+.tw{overflow-x:auto;border:1px solid var(--ink);background:var(--card);margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:520px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--ink);color:#e9e4d6;font-family:var(--mono);font-weight:600;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 8px;border:1px solid var(--ink2);color:var(--ink2);white-space:nowrap}
+.tag.g{border-color:var(--teal);color:var(--teal)}
+.tag.a{border-color:var(--gold);color:var(--gold)}
+.tag.c{border-color:var(--red);color:var(--red)}
+.tag.s{border-style:dashed}
+
+pre{background:var(--night);color:var(--night-ink);padding:18px;overflow-x:auto;font:.84rem/1.6 var(--mono);border-radius:4px;margin:0 0 14px}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.cite{background:var(--card);border:1px solid var(--ink);padding:18px 20px;font-size:.95rem}
+.colophon{margin-top:56px;padding:36px 0;border-top:3px double var(--ink);text-align:center;color:var(--ink2)}
+.colophon h2{font-size:1.2rem;color:var(--ink);margin-bottom:4px}
+
+footer{background:var(--ink);color:#c9c3b3;padding:44px 0 24px}
+footer .in{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h4{margin:0 0 12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-family:var(--sans);font-size:.92rem}
+footer a{color:#c9c3b3;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.copy{margin-top:30px;padding-top:16px;border-top:1px solid #2b3140;text-align:center;font-family:var(--mono);font-size:.76rem}
+
+@media (max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  .rail{display:none}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .progress-grid{grid-template-columns:repeat(4,1fr)}
+  .readout dl{grid-template-columns:repeat(2,1fr)}
+  .readout dl div{border-bottom:1px solid #232a37}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .g2,.g4,.fcols{grid-template-columns:1fr}
+  .progress-grid{grid-template-columns:repeat(2,1fr)}
+  .top .in{padding:0 8px}
+  .brand{font-size:.8rem}
+  .top nav a{padding:8px 6px;font-size:.66rem;letter-spacing:.03em}
+  .readout dl{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html" aria-label="QuantGuard home">QUANT<i>/</i>GUARD</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="dashboard.html" class="on">Dashboard</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="On this page">
+    <h6>Index</h6>
+    <ol>
+      <li><a href="#metrics">Key metrics</a></li>
+      <li><a href="#studies">Study status</a></li>
+      <li><a href="#findings">Key findings</a></li>
+      <li><a href="#figures">Figures</a></li>
+      <li><a href="#authorization">Authorization</a></li>
+      <li><a href="#status">Documented status</a></li>
+      <li><a href="#open">Open items</a></li>
+      <li><a href="#decision">Decision</a></li>
+    </ol>
+    <div class="st"><b>Decision (E)</b>Under review. No peer review or replication yet.</div>
+  </aside>
+
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <span class="stamp">Dashboard · v0.1.0 · 2026-12-03</span>
+  <h1>Project Dashboard</h1>
+  <p class="sub">Experimental programme, six canonical findings, 15 figures, reproducibility, and authorization state</p>
+  <p class="lead">A consolidated view of the project's documented state at v0.1.0. Four studies are executed (90,000 + 18,000 handshakes), 53 tests pass, reproducibility diff is 0.00, and an integrated implementation remains unauthorized until Protocol v0.2 is published.</p>
+  <div class="readout" role="list" aria-label="Dashboard status">
+    <div class="bar"><span>readout · dashboard · v0.1.0</span><span>2026-12-03</span></div>
+    <dl>
+      <div role="listitem"><dt>Studies</dt><dd class="c">4 · A/B/C/D</dd></div>
+      <div role="listitem"><dt>Handshakes</dt><dd class="g">108,000</dd></div>
+      <div role="listitem"><dt>Tests</dt><dd class="g">53 / 53</dd></div>
+      <div role="listitem"><dt>Reproducibility</dt><dd class="c">diff = 0.00</dd></div>
+    </dl>
+  </div>
+</div>
+
+<!-- KEY METRICS -->
+<section id="metrics">
+  <p class="sec-n">01 · Key metrics</p>
+  <h2>At a glance</h2>
+  <div class="grid g4">
+    <div class="card stat"><div class="n">90k</div><p>Study B handshakes<br>30,000 × 3 groups</p></div>
+    <div class="card stat"><div class="n">18k</div><p>Study C handshakes<br>3,000 × 6 scenarios</p></div>
+    <div class="card stat"><div class="n">53</div><p>Tests passing<br>53 / 53</p></div>
+    <div class="card stat"><div class="n">0.00</div><p>Reproducibility diff<br>all 9 medians</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card stat"><div class="n">4</div><p>Studies (A/B/C/D)</p></div>
+    <div class="card stat"><div class="n">6+2</div><p>Canonical findings + 2 from README</p></div>
+    <div class="card stat"><div class="n">15</div><p>Figures<br>9 conceptual + 6 paper</p></div>
+    <div class="card stat"><div class="n">5</div><p>Research axes (A1–A5)</p></div>
+  </div>
+</section>
+
+<!-- STUDY STATUS -->
+<section id="studies">
+  <p class="sec-n">02 · Experimental programme</p>
+  <h2>Four studies, all executed</h2>
+  <p class="intro">Study B is the main comparison; Studies A and C support its interpretation; Study D is analytical. Full data is archived in <code>measurements/</code>.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Study</th><th>Focus</th><th class="c">Sample</th><th class="c">Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b></td><td>ML-KEM primitives (liboqs <code>speed_kem</code>)</td><td class="c">2 × 3 s runs</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+        <tr><td><b>B</b></td><td>TLS 1.3 handshake CPU (X25519, ML-KEM-768, X25519MLKEM768)</td><td class="c">30,000 × 3</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+        <tr><td><b>C</b></td><td>Negotiation behavior across 6 scenarios</td><td class="c">3,000 × 6</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+        <tr><td><b>D</b></td><td>Wire-size and TCP-flight model (ML-DSA sizes from FIPS 204)</td><td class="c">Analytical</td><td class="c"><span class="tag g">✅ Executed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note t">
+    <b class="h">Reproducibility snapshot</b>
+    Median CPU diff = <code>0.00</code>; bootstrap CI (total CPU) = <code>[71.08, 73.83] µs</code> (paper: <code>[71, 74]</code>); CLES = <code>0.711</code> (paper: <code>0.71</code>); test suite = <code>53 / 53 passed</code>.
+  </div>
+</section>
+
+<!-- KEY FINDINGS -->
+<section id="findings">
+  <p class="sec-n">03 · Key findings (v0.1.0)</p>
+  <h2>Six canonical findings (project.json) · eight total (README)</h2>
+  <p class="intro">The six findings below are the canonical set in <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/netlify/public/project.json"><code>project.json</code></a>. The <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/README.md">README</a> reports eight, including two additional analytical results (Mosca classes 4–5, class 3). Every number carries one of four labels: <span class="tag c">[M]</span> measured, <span class="tag a">[A]</span> analytical, <span class="tag s">[I]</span> illustrative, <span class="tag">[C]</span> cited.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="c">#</th><th>Finding</th><th class="c">Label</th><th class="c">Source</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td>Hybrid cost: <b>+72 µs</b> median total CPU per handshake vs. X25519 (+12%); 95% bootstrap interval <b>71–74 µs</b></td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B</td></tr>
+        <tr><td class="c">2</td><td>Wire overhead: <b>+1,176 B</b> (client) and <b>+1,087 B</b> (server) per flight</td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B</td></tr>
+        <tr><td class="c">3</td><td>No extra round trip with ECDSA leaf under initial window of ten segments</td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B/C</td></tr>
+        <tr><td class="c">4</td><td>HelloRetryRequest penalty: <b>+1 RTT</b> (5 flights instead of 3) when client offers hybrid and server supports only X25519</td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study C</td></tr>
+        <tr><td class="c">5</td><td>ML-DSA-65 two-cert chain: computed <b>15.7 kB</b> server flight — above the 14.5 kB initial window</td><td class="c"><span class="tag a">[A]</span></td><td class="c">Study D</td></tr>
+        <tr><td class="c">6</td><td>15–28% latency-penalty claim from the supplied draft <b>not reproduced</b></td><td class="c"><span class="tag c">[M]</span></td><td class="c">Study B</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:26px 0 10px">Additional from README</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="c">#</th><th>Finding</th><th class="c">Label</th></tr></thead>
+      <tbody>
+        <tr><td class="c">7</td><td>Corrected hybrid bound (paper Eq. 4): <code>Adv_Hyb ≤ min{Adv_cl, Adv_pq} + Adv_KDF</code> — the supplied draft's sum bound is vacuous when one component fails</td><td class="c"><span class="tag a">[A]</span></td></tr>
+        <tr><td class="c">8</td><td>Mosca margin ranking robust for classes 4–5 (exposed for all Z) and 1–2 (never exposed); class 3 is Z-sensitive</td><td class="c"><span class="tag a">[A]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FIGURES -->
+<section id="figures">
+  <p class="sec-n">04 · Figures</p>
+  <h2>Fifteen figures · nine conceptual + six paper</h2>
+  <p class="intro">The nine conceptual diagrams are in <a href="https://github.com/gitdeeper16/QuantGuard/tree/HEAD/figures/conceptual"><code>figures/conceptual/</code></a> and displayed on <a href="index.html#figures">the home page</a>. The six paper figures are in <a href="https://github.com/gitdeeper16/QuantGuard/tree/HEAD/docs/manuscript/figures"><code>docs/manuscript/figures/</code></a> and embedded in the paper PDF.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Type</th><th class="c">Count</th><th>Location</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>Conceptual</td><td class="c">9</td><td><code>figures/conceptual/</code></td><td>Plans of analysis ([I])</td></tr>
+        <tr><td>Paper</td><td class="c">6</td><td><code>docs/manuscript/figures/</code></td><td>Executed results, in PDF</td></tr>
+        <tr><td><b>Total</b></td><td class="c"><b>15</b></td><td colspan="2">As stated in <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/netlify/public/project.json"><code>project.json</code></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- AUTHORIZATION -->
+<section id="authorization">
+  <p class="sec-n">05 · Authorization state</p>
+  <h2>Review-first, with staged authorization</h2>
+  <p class="intro">New implementation and simulation of the integrated framework remain unauthorized until Protocol v0.2 is published.</p>
+  <div class="progress-grid">
+    <div class="phase done">Paper v0.1.0<small>✅ Complete</small></div>
+    <div class="phase done">Measurements<small>✅ 2.2 MB</small></div>
+    <div class="phase done">Figures (15)<small>✅ 9 + 6</small></div>
+    <div class="phase done">Tests (53)<small>✅ All pass</small></div>
+    <div class="phase done">PyPI<small>✅ v0.1.0</small></div>
+    <div class="phase inter">Protocol v0.1<small>Template</small></div>
+    <div class="phase todo">Protocol v0.2<small>Not started</small></div>
+    <div class="phase todo">Integrated implementation<small>Not authorized</small></div>
+  </div>
+  <div class="note" style="margin-top:22px">
+    <b class="h">Authorization principle</b>
+    Existing research records, protocol publication, and new implementation are three separate matters. Progress in one does not establish another. Creating directories, scripts, or documents is not authorization.
+  </div>
+</section>
+
+<!-- STATUS TABLE -->
+<section id="status">
+  <p class="sec-n">06 · Documented status</p>
+  <h2>What exists and what does not</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Component</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Research paper v0.1.0</td><td><span class="tag g">✅ Working draft complete</span></td></tr>
+        <tr><td>Reproducible measurements</td><td><span class="tag g">✅ 2.2 MB archived</span></td></tr>
+        <tr><td>Figures (9 conceptual + 6 paper)</td><td><span class="tag g">✅ 15 total</span></td></tr>
+        <tr><td>Validation tests (53)</td><td><span class="tag g">✅ All passing</span></td></tr>
+        <tr><td>PyPI package (pqguard)</td><td><span class="tag g">✅ v0.1.0 published</span></td></tr>
+        <tr><td>Reproducibility diff</td><td><span class="tag g">✅ 0.00 (all 9 medians)</span></td></tr>
+        <tr><td>OSF registration</td><td><span class="tag g">✅ 10.17605/OSF.IO/W4S7Y</span></td></tr>
+        <tr><td>Appendices A–F</td><td><span class="tag g">✅ 6 files</span></td></tr>
+        <tr><td>Protocol v0.1</td><td><span class="tag a">Template only, not adopted</span></td></tr>
+        <tr><td>Protocol v0.2</td><td><span class="tag a">Not yet published</span></td></tr>
+        <tr><td>Peer review</td><td><span class="tag c">Not started</span></td></tr>
+        <tr><td>Independent replication</td><td><span class="tag c">Not started</span></td></tr>
+        <tr><td>Network-level measurements</td><td><span class="tag c">Out of scope (model outputs only)</span></td></tr>
+        <tr><td>ML-DSA authentication measured</td><td><span class="tag c">Out of scope (sizes only, FIPS 204)</span></td></tr>
+        <tr><td>Integrated implementation</td><td><span class="tag c">Not authorized</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- OPEN ITEMS -->
+<section id="open">
+  <p class="sec-n">07 · Open items</p>
+  <h2>What remains</h2>
+  <p class="intro">Documented gaps from <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/PROJECT_STATUS.md"><code>PROJECT_STATUS.md</code></a> and <a href="https://github.com/gitdeeper16/QuantGuard/blob/HEAD/CHANGELOG.md"><code>CHANGELOG.md</code></a>.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Gap</th><th class="c">Priority</th><th class="c">Target</th></tr></thead>
+      <tbody>
+        <tr><td>Peer review</td><td class="c"><span class="tag a">High</span></td><td class="c">v0.2.0</td></tr>
+        <tr><td>Independent replication</td><td class="c"><span class="tag a">High</span></td><td class="c">v0.2.0</td></tr>
+        <tr><td>Protocol v0.2</td><td class="c"><span class="tag a">High</span></td><td class="c">v0.2.0</td></tr>
+        <tr><td>ML-DSA handshakes measured</td><td class="c"><span class="tag a">Medium</span></td><td class="c">v0.2.0</td></tr>
+        <tr><td><code>netlify/</code> audit (was DeepSpace)</td><td class="c"><span class="tag g">✅ Done</span></td><td class="c">v0.1.0</td></tr>
+        <tr><td><code>requirements.txt</code> (36 lines, not empty)</td><td class="c"><span class="tag g">✅ Done</span></td><td class="c">v0.1.0</td></tr>
+        <tr><td>Network-level latency measured</td><td class="c"><span class="tag s">Low</span></td><td class="c">Future</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note t">
+    <b class="h">None of these gaps invalidates the v0.1.0 measurements</b>
+    They bound what the measurements can support: single-host cost, one authentication type, no network, no independent replication.
+  </div>
+</section>
+
+<!-- DECISION -->
+<section id="decision">
+  <p class="sec-n">08 · Current decision</p>
+  <h2>What the record establishes at v0.1.0</h2>
+  <div class="note t">
+    <b class="h">Established</b>
+    Four executed studies (A/B/C/D) with reproducible data; six canonical findings (plus two from README); 53 automated tests passing; corrected hybrid bound; published PyPI package (<code>pqguard</code> v0.1.0); OSF registration; 15 figures (9 conceptual + 6 paper); six appendices.
+  </div>
+  <div class="note">
+    <b class="h">Not established</b>
+    Peer review, independent replication, network-level measurements, ML-DSA authentication by measurement, Protocol v0.2, or any integrated implementation.
+  </div>
+  <p class="intro" style="margin-top:16px">The presence of the measurements does not establish readiness for deployment, and the absence of network-level data does not invalidate the single-host measurements.</p>
+
+  <div class="colophon">
+    <h2>QuantGuard</h2>
+    <p>A measurement-driven research framework for post-quantum cryptographic transition.</p>
+    <p class="mono" style="font-size:.8rem">Version 0.1.0 · December 2026</p>
+  </div>
+</section>
+</main>
+</div>
+
+<footer>
+  <div class="in">
+    <div class="fcols">
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper16/QuantGuard">GitHub</a></li>
+          <li><a href="https://gitlab.com/gitdeeper16/QuantGuard">GitLab</a></li>
+          <li><a href="https://gitea.com/gitdeeper16/QuantGuard">Gitea</a></li>
+          <li><a href="https://codeberg.org/gitdeeper16/QuantGuard">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper16/QuantGuard">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://pypi.org/project/pqguard/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.24766430">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/W4S7Y">OSF Preregistration</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.35203780">Figshare DOI</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 QuantGuard | Samir Baladi | CC-BY-4.0</p>
+  </div>
+</footer>
+
+</body>
+</html>
