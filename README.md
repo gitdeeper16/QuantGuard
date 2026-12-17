@@ -19,7 +19,7 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Status](https://img.shields.io/badge/Status-Research%20Draft%20v0.2.0-orange)](PROJECT_STATUS.md)
 
-[Website](https://quantguard.netlify.app) ·
+[Website (primary)](https://gitdeeper16.github.io/QuantGuard/) · [Website (backup)](https://quantguard.netlify.app/) ·
 [Paper Part I (PDF)](docs/manuscript/QuantGuard_Research_Paper_v0.1.0.pdf) ·
 [Paper Part II (PDF)](docs/manuscript/QuantGuard_Research_Paper_v0.2.0.pdf) ·
 [Zenodo I](https://doi.org/10.5281/zenodo.24766430) ·
@@ -767,7 +767,8 @@ Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 |---|---|
 | Email | gitdeeper@gmail.com |
 | ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
-| Website | [quantguard.netlify.app](https://quantguard.netlify.app) |
+| Website (primary) | [gitdeeper16.github.io/QuantGuard](https://gitdeeper16.github.io/QuantGuard/) |
+| Website (backup) | [quantguard.netlify.app](https://quantguard.netlify.app/) |
 | Mirrors | [GitHub](https://github.com/gitdeeper16/QuantGuard) · [GitLab](https://gitlab.com/gitdeeper16/QuantGuard) · [Codeberg](https://codeberg.org/gitdeeper16/QuantGuard) · [Bitbucket](https://bitbucket.org/gitdeeper16/QuantGuard) |
 
 ## License
